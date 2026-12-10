@@ -1,3 +1,4 @@
-import { searchEmoji } from "./Functions.js";
+import { getUniqueTags } from "./Functions.js";
+import userData from "./data.js";
 
-console.log(searchEmoji(":dogff:"));
+console.log(getUniqueTags(userData));
