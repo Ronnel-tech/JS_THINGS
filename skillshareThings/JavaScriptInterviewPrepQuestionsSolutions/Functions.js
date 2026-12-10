@@ -81,8 +81,118 @@ export function searchEmoji(word) {
   return emojis[checkWord];
 }
 
-export function searchEmojiInSentence(sentence) {
-  const checkSentence = searchEmoji(sentence)
+export function isAnagram(str1, str2) {
+  // are the strings the same length? if yes return false.
+  if (str1.length !== str2.length) return false;
 
+  // split string into an array
+  // sort
+  // join the array back together as a string
+  const newStr1 = str1.split("").sort().join("");
 
+  // repeat with second word
+  const newStr2 = str2.split("").sort().join("");
+
+  // are the two words equal? true or false
+  return newStr1 === newStr2;
+}
+
+export function reverseString(word) {
+  return Array.from(word).reverse().join("");
+}
+
+export function isPalindrome(word) {
+  const reversedWord = Array.from(word).reverse().join("");
+
+  return word === reversedWord;
+}
+
+export function removeDuplicatedChars(word) {
+  return [...new Set(word)].join("");
+}
+
+export function countChars(letter, str) {
+  let count = 0;
+
+  for (const char of str) {
+    if (char === letter) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+export function removeDupesFromArray(arr) {
+  const unique = [];
+
+  for (const val of arr) {
+    if (!unique.includes(val)) {
+      unique.push(val);
+    }
+  }
+
+  return unique;
+}
+
+export function flatten(arr) {
+  return Array.from(arr).flat();
+}
+
+export function sumArray(arr) {
+  let count = 0;
+  arr.forEach((item) => {
+    count += item;
+  });
+  return count;
+}
+
+export function findTheWinner(obj) {
+  return Math.max(...Object.values(obj));
+}
+
+export function transformData(data) {
+  return data.map((user) => {
+    return {
+      fullName: `${user.name.title} ${user.name.first} ${user.name.last}`,
+      birthDate: new Date(user.dob.date).toDateString(),
+    };
+  });
+}
+
+export function getFreePodcasts(data) {
+  return data
+    .filter((podcast) => podcast.paid === false)
+    .map((song) => {
+      return {
+        title: `${song.title}`,
+        ratings: `${song.rating}`,
+        paid: `${song.paid}`,
+      };
+    });
+}
+
+export function getSaleItems(data) {
+  return data
+    .filter((getSweet) => getSweet.type === "sweet")
+    .map((prod) => {
+      return {
+        item: `${prod.item}`,
+        price: `${prod.price}`,
+      };
+    });
+}
+
+export function total(arr) {
+  return arr.reduce((acc, { price }) => acc + price, 0).toFixed(2);
+}
+
+export function sortProducts(data) {
+  return data.sort((a, b) => {
+    return a.price - b.price;
+  });
+}
+
+export function getUniqueTags(data) {
+  return [...new Set(data.flatMap((item) => item.tags))];
 }
