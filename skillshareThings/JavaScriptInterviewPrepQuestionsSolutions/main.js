@@ -1,4 +1,4 @@
-import { getUniqueTags } from "./Functions.js";
+import { getHosts } from "./Functions.js";
 import userData from "./data.js";
 
-console.log(getUniqueTags(userData));
+console.log(getHosts(userData));
