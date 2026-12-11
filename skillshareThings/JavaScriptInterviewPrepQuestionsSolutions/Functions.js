@@ -196,3 +196,26 @@ export function sortProducts(data) {
 export function getUniqueTags(data) {
   return [...new Set(data.flatMap((item) => item.tags))];
 }
+
+export function sortByDuration(data, flightLength) {
+  return data
+    .sort((a, b) =>
+      flightLength <= 60 ? a.duration - b.duration : b.duration - a.duration,
+    )
+    .map((plain) => {
+      return {
+        title: `${plain.title}`,
+        duration: `${plain.duration}`,
+      };
+    });
+}
+
+export function calcAverageLikes(data) {
+  return (
+    data.reduce((acc, likeCount) => acc + likeCount.likes, 0) / data.length
+  ).toFixed(2);
+}
+
+export function getHosts(data) {
+  return data.reduce((acc, host) => [acc + host.hosts], 0).flat(" ");
+}
