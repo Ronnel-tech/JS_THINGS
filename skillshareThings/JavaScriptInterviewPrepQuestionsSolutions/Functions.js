@@ -225,3 +225,28 @@ export function getPodcastHost(data) {
     return allHosts.concat(podcast.hosts);
   }, []);
 }
+
+export function createDescriptionsFor(data) {
+  return data.map((host) => ({
+    ...host,
+    description: `Hi ${host.hosts}`,
+  }));
+}
+
+
+
+export function sortPhrase(phrase) {
+  return phrase.toLowerCase().split("").sort().join("").trim();
+}
+
+export function isAnagramInArray(anagram, arr) {
+  // use .filter()
+  // use sortPhrase() to sort both the input phrase and the current phrase in the array
+  // compare the two words to return true or false
+  return arr.filter((item) => {
+    const word1 = sortPhrase(anagram);
+    const word2 = sortPhrase(item);
+
+    return word1 === word2;
+  });
+}
