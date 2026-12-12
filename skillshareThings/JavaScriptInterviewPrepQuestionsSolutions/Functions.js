@@ -233,8 +233,6 @@ export function createDescriptionsFor(data) {
   }));
 }
 
-
-
 export function sortPhrase(phrase) {
   return phrase.toLowerCase().split("").sort().join("").trim();
 }
