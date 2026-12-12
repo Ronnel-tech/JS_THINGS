@@ -1,4 +1,4 @@
-import { getHosts } from "./Functions.js";
+import { getPodcastHost } from "./Functions.js";
 import userData from "./data.js";
 
-console.log(getHosts(userData));
+console.log(getPodcastHost(userData));

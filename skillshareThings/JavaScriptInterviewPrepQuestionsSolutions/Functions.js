@@ -219,3 +219,9 @@ export function calcAverageLikes(data) {
 export function getHosts(data) {
   return data.reduce((acc, host) => [acc + host.hosts], 0).flat(" ");
 }
+
+export function getPodcastHost(data) {
+  return data.reduce((allHosts, podcast) => {
+    return allHosts.concat(podcast.hosts);
+  }, []);
+}
