@@ -248,3 +248,28 @@ export function isAnagramInArray(anagram, arr) {
     return word1 === word2;
   });
 }
+
+const slotMachine = document.getElementById("Food-Emoji");
+const food = new URL(
+  "https://apis.scrimba.com/emojihub/api/all/category/food-and-drink",
+);
+
+export async function makeFruitArray() {
+  try {
+    const response = await fetch(food);
+
+    if (!response.ok) {
+      throw new Error(`Status code: ${response.status}`);
+    } else {
+      const data = await response.json();
+
+      // console.log(data);
+      return data.filter(
+        (id) => id.category === "food and drink" && id.group === "food fruit",
+      );
+    }
+  } catch (error) {
+    console.log(error.message);
+    return [];
+  }
+}

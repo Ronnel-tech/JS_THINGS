@@ -737,25 +737,25 @@
 
 // const url = new URL("https://jsonplaceholder.typicode.com/users/3");
 
-// async function getWeatherData() {
-//   try {
-//     const response = await fetch(
-//       "https://jsonplaceholder.typicode.com/users/3",
-//     );
-//
-//     if (!response.ok) {
-//       throw new Error(`Status code: ${response.status}`);
-//     } else {
-//       const data = await response.json();
-//
-//       console.log(data.id);
-//       console.log(data.name);
-//       console.log(data.company.name);
-//     }
-//   } catch (error) {
-//     console.error(error.message);
-//   }
-// }
+async function getWeatherData() {
+  try {
+    const response = await fetch(
+      "https://jsonplaceholder.typicode.com/users/3",
+    );
+
+    if (!response.ok) {
+      throw new Error(`Status code: ${response.status}`);
+    } else {
+      const data = await response.json();
+
+      console.log(data.id);
+      console.log(data.name);
+      console.log(data.company.name);
+    }
+  } catch (error) {
+    console.error(error.message);
+  }
+}
 //
 // getWeatherData().catch((error) => {
 //   console.error(error.message);
