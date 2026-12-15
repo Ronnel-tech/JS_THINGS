@@ -249,7 +249,22 @@ export function isAnagramInArray(anagram, arr) {
   });
 }
 
-const slotMachine = document.getElementById("Food-Emoji");
+// ________________________________________________________________________________________________
+export function getRandomFruits(arr) {
+  // initialize a new arr to hold 9 random fruits
+  const randomFruits = [];
+  // create a loop 0 - 9
+  for (let i = 0; i < 9; i++) {
+    // generate a random num
+    // use the random number as an index to choose a random fruit from the fruit arr
+    // push the random fruit into new arr
+    let randNum = Math.floor(Math.random() * arr.length);
+    randomFruits.push(arr[randNum]);
+  }
+
+  return randomFruits;
+}
+
 const food = new URL(
   "https://apis.scrimba.com/emojihub/api/all/category/food-and-drink",
 );
@@ -264,9 +279,10 @@ export async function makeFruitArray() {
       const data = await response.json();
 
       // console.log(data);
-      return data.filter(
+      const result = data.filter(
         (id) => id.category === "food and drink" && id.group === "food fruit",
       );
+      return getRandomFruits(result);
     }
   } catch (error) {
     console.log(error.message);
