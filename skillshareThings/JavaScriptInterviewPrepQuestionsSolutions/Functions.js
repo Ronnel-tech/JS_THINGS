@@ -289,3 +289,11 @@ export async function makeFruitArray() {
     return [];
   }
 }
+
+export function getExpense(arr) {
+  const cutOffDate = 2023;
+
+  return arr
+    .filter((yearVal) => yearVal.year === cutOffDate && yearVal.amount > 0)
+    .reduce((acc, arrAmount) => acc + arrAmount.amount, 0);
+}
