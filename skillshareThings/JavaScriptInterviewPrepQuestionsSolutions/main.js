@@ -1,8 +1,8 @@
-import { makeFruitArray } from "./Functions.js";
+import { getExpense } from "./Functions.js";
+import { render } from "./render.js";
 import userData from "./data.js";
 
-const fruits = await makeFruitArray().catch((error) =>
-  console.log(error.message),
-);
+const value = document.getElementById("spending");
+const amount = getExpense(userData);
 
-console.log(fruits);
+render(value, `The spending in the year 2023 is ${amount}`);
