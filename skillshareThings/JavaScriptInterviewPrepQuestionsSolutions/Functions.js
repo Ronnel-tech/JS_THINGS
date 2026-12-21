@@ -297,3 +297,13 @@ export function getExpense(arr) {
     .filter((yearVal) => yearVal.year === cutOffDate && yearVal.amount > 0)
     .reduce((acc, arrAmount) => acc + arrAmount.amount, 0);
 }
+
+export const convertMilesToKm = (distance) => {
+  return distance.map((value) => Math.round(value * 1.6));
+};
+
+export function getStudentAverage(grade) {
+  const res = grade.reduce((acc, arr) => acc + arr.grade, 0) / grade.length;
+
+  return `The average grade is ${res.toFixed(2)}`;
+}
